@@ -1,36 +1,18 @@
-# Grove
+# Grove · Old Wood
 
-A Forest of Consequences
+Every planting is permanent. Even a tree that dies keeps its square.
 
-Keep a forest alive for twenty seasons. Balance water, soil and canopy through the final winter.
+**Design review** · [Read the brief and six sample pieces](DESIGN.md) · [Inspect the vocabulary and first experiments](RESEARCH.md)
 
-## Playing
+This branch starts a new solo phone game. Running the app shows the original installation and screen checks. There is no game engine or opponent on this branch yet.
 
-### Five years in the wood
+## What carries forward
 
-Keep all three reserves above zero at the end of every season. Meet all three minimums after the last winter. Each bar shows your reserve and its final target.
+The [phone framework](src/frame/README.md) supports installation, safe areas, offline play and updates. The original scaffold comes from [`c3c89f4`](https://github.com/hamorjoshua/Grove/tree/c3c89f499fa8ccc9c6a477ca552147cdb93c6555). The [previous game at the branch point](https://github.com/hamorjoshua/Grove/tree/b5ee677390835c81ad266d5c45230358f511b99b) keeps its own rules, artwork, cases, tests and progress format. Give the new game a fresh storage key and leave previous saves alone.
 
-### One task each season
+This branch is for design review. Merging it by itself would publish the framework check in place of the live game.
 
-A pond adds four Water and costs one Soil. Mulch adds four Soil and costs one Canopy. Planting adds four Canopy and costs one Water. Clover adds one of each two seasons later, before work. It is too late to sow in seasons 19 and 20.
-
-### Weather follows work
-
-Reserves cap at 12 after work. Then weather strikes. At eight or more, Canopy protects Water, Water protects Soil and Soil protects Canopy. Protection reduces a single loss by one. Frost always takes one from each. Use Show totals to see the reserves after weather.
-
-Start with **Guided game** for a complete worked example. **Practice endings** gives you two shorter positions with undo. **Choose a case** opens 36 challenges with separate saves. Challenge moves commit immediately and cannot be undone. Retrying keeps earlier wins.
-
-The game records progress under `grove:edition-v` in the current browser. If storage is blocked, progress lasts for the open tab. **Playtest record** exports up to 100 ended or restarted attempts as Edition V JSON, including any optional ratings. Guided and practice games stay out of the export. Nothing is sent to a server.
-
-## Old Growth
-
-Three seasons are visible at a glance. Clover sprouts mark the seasons when your seeds will bloom. **Show totals** reveals the projected end of this season in Water, Soil, Canopy order. **Hide totals** returns to costs and weather. The setting lasts until the page is reloaded.
-
-The casebook recommends twelve introductory cases, then twelve new challenges numbered 25–36. **More cases** keeps the rest of the original puzzles. Existing challenge numbers, saved moves, ratings and wins carry forward.
-
-[Balance trials and reproduction instructions](audit/README.md) include solutions. To share a first playtest, send only the game.
-
-## Running it
+## Running the frame
 
 Node 22.18 or newer.
 
@@ -41,10 +23,3 @@ Node 22.18 or newer.
 | `npm test` | Runs the tests |
 | `npm run build` | Checks the types and builds into `dist/` |
 | `npm run preview` | Serves that build, offline parts included |
-
-Anything merged into `main` is tested, built and published at <https://hamorjoshua.github.io/Grove/>.
-
-## Checking a build
-
-1. Serve the production build with `npm run preview` and open it on localhost. Service workers also work over HTTPS. Wait for the first installation.
-2. Start the guide, reload partway through and complete it. Try undo in practice. A practice win should leave the challenge count unchanged.

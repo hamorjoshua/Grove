@@ -4,11 +4,11 @@ import { frame } from './src/frame/plugin.ts'
 export default defineConfig({
   plugins: [
     frame({
-      name: 'A Forest of Consequences',
+      name: 'Old Wood',
       shortName: 'Grove',
-      description: 'Keep a small forest alive for twenty seasons.',
-      bar: '#22593f',
-      paper: '#f1f2df',
+      description: 'Every planting is permanent. Even a tree that dies keeps its square.',
+      bar: '#206448',
+      paper: '#faf9f5',
     }),
   ],
 })
