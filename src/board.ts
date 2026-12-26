@@ -12,7 +12,7 @@ import {
   seasons,
   climate,
 } from './rules.ts'
-import { box, stat, small, cap, option, between, table } from './ui.ts'
+import { button, box, stat, small, cap, option, between, table } from './ui.ts'
 
 export const labels = {
   unitSuffix: '',
@@ -35,7 +35,7 @@ const stats = (s: State) =>
       small('Current / winter target · Stay above zero.'),
   )
 const effects = ['+4 Water, −1 Soil', '+4 Soil, −1 Canopy', '+4 Canopy, −1 Water', '+1 to all in two seasons']
-export function board(s: State, target?: Action) {
+export function board(s: State, target?: Action, totals = false) {
   const w = s.c.weather[s.t - 1]!
   const protection =
     w === 3
@@ -45,24 +45,38 @@ export function board(s: State, target?: Action) {
     .map((t) => (t === s.t ? 'Clover blooms now (+1 each).' : 'Clover blooms next season.'))
     .join(' ')
   const today = box(
-    cap('After work') +
-      '<h3>' +
-      forecast(w) +
-      '</h3>' +
-      small(protection) +
-      (sprouts ? small(sprouts) : '') +
-      (s.t < limit ? small('Next · ' + forecast(s.c.weather[s.t]!)) : ''),
+    '<h3>' + forecast(w) + '</h3>' + small(protection) + (sprouts ? small(sprouts) : ''),
     'callout',
   )
   return (
     stats(s) +
+    box(
+      '<span>Now</span><span>+1 season</span><span>+2 seasons</span>' +
+        [0, 1, 2]
+          .map((offset) => {
+            const t = s.t + offset
+            const weather = s.c.weather[t - 1]
+            if (weather === undefined) return '<b>—</b>'
+            return (
+              '<b>' +
+              skies[weather] +
+              (s.seeds.includes(t) ? '<i class="token t3" aria-label="Clover" role="img"></i>' : '') +
+              '</b>'
+            )
+          })
+          .join(''),
+      'skyline',
+    ) +
     today +
-    cap('Choose a task · Totals after weather') +
+    between(
+      cap(totals ? 'After weather' : 'Choose a task'),
+      button('totals', totals ? 'Hide totals' : 'Show totals', '', 'toggle'),
+    ) +
     box(
       duties
         .map((d, a) => {
           const off = !legal(s).includes(a),
-            next = off ? undefined : apply(s, a)
+            next = off || !totals ? undefined : apply(s, a)
           const bars = next
             ? box(
                 next.stores.map((x, i) => '<b style="color:' + colors[i] + '">' + x + '</b>').join(''),
@@ -71,7 +85,13 @@ export function board(s: State, target?: Action) {
             : ''
           return option(
             a,
-            '<strong>' + d + '</strong>' + small(off ? 'Too late to flower' : effects[a]!) + bars,
+            '<i aria-hidden="true" class="token t' +
+              a +
+              '"></i><strong>' +
+              d +
+              '</strong>' +
+              small(off ? 'Too late to flower' : effects[a]!) +
+              bars,
             target,
             off,
             'pick',
@@ -80,7 +100,7 @@ export function board(s: State, target?: Action) {
         .join(''),
       'grid',
     ) +
-    box('Water · Soil · Canopy', 'legend')
+    (totals ? box('Water · Soil · Canopy', 'legend') : '')
   )
 }
 export function reference(s: State) {

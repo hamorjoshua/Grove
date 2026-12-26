@@ -7,10 +7,10 @@ export const unit = 'Season'
 export const goal =
   'Keep a forest alive for twenty seasons. Balance water, soil and canopy through the final winter.'
 export const help =
-  '<h3>Five years in the wood</h3><p>Keep all three reserves above zero at the end of every season. Meet all three minimums after the last winter. Each bar shows your reserve and its final target.</p>\n <h3>One task each season</h3><p>A pond adds four Water and costs one Soil. Mulch adds four Soil and costs one Canopy. Planting adds four Canopy and costs one Water. Clover adds one of each two seasons later, before work. It is too late to sow in seasons 19 and 20.</p>\n <h3>Weather follows work</h3><p>Reserves cap at 12 after work. Then weather strikes. At eight or more, Canopy protects Water, Water protects Soil and Soil protects Canopy. Protection reduces a single loss by one. Frost always takes one from each. The buttons show final reserves after weather in Water, Soil, Canopy order.</p>'
+  '<h3>Five years in the wood</h3><p>Keep all three reserves above zero at the end of every season. Meet all three minimums after the last winter. Each bar shows your reserve and its final target.</p>\n <h3>One task each season</h3><p>A pond adds four Water and costs one Soil. Mulch adds four Soil and costs one Canopy. Planting adds four Canopy and costs one Water. Clover adds one of each two seasons later, before work. It is too late to sow in seasons 19 and 20.</p>\n <h3>Weather follows work</h3><p>Reserves cap at 12 after work. Then weather strikes. At eight or more, Canopy protects Water, Water protects Soil and Soil protects Canopy. Protection reduces a single loss by one. Frost always takes one from each. Show totals compares the reserves after weather in Water, Soil, Canopy order. Hide totals returns to the task costs.</p>'
 export const lessons = [
   'Spread mulch. It costs one Canopy but the extra Soil softens today’s blight.',
-  'Dig a pond before drought strikes. The numbers on each task already include weather.',
+  'Dig a pond before drought strikes. Tap Show totals to compare the reserves after weather.',
   'Plant saplings. Soil at eight or more protects your canopy against blight.',
   'Plant again to reach eight Canopy. That shields Water from drought immediately.',
   'Plant once more. Your Soil will soften the beetle attack, even at the canopy cap of 12.',
@@ -83,5 +83,18 @@ export const cases: Scenario[] = [
   {"start":[6,6,7],"goal":[8,6,6],"weather":[5,6,6,6,5,6,1,6,5,1,5,1,3,5,0,6,0,5,0,5]},
   {"start":[5,7,7],"goal":[5,7,8],"weather":[4,3,5,3,6,3,3,6,0,1,3,4,5,5,5,0,4,4,6,4]},
   {"start":[6,5,7],"goal":[6,8,6],"weather":[6,4,1,6,2,3,5,3,6,3,4,2,0,2,5,3,3,1,6,6]},
-  {"start":[6,7,7],"goal":[8,9,6],"weather":[2,5,5,3,6,4,1,1,6,3,6,5,3,5,5,6,4,2,4,6]}
+  {"start":[6,7,7],"goal":[8,9,6],"weather":[2,5,5,3,6,4,1,1,6,3,6,5,3,5,5,6,4,2,4,6]},
+  // Second chapter. Preserve the original save indices.
+  {"start":[7,5,5],"goal":[9,9,9],"weather":[3,0,0,0,0,1,2,5,4,2,3,5,6,5,5,0,0,5,2,0]},
+  {"start":[6,5,7],"goal":[9,9,7],"weather":[5,4,1,0,4,5,6,0,1,0,1,4,2,1,6,0,2,4,6,3]},
+  {"start":[5,5,7],"goal":[9,10,5],"weather":[3,6,2,6,4,2,0,2,2,6,1,1,5,6,4,5,6,4,0,2]},
+  {"start":[7,5,6],"goal":[8,10,6],"weather":[6,3,5,0,0,1,5,5,4,3,4,0,6,6,1,1,4,6,6,3]},
+  {"start":[5,5,5],"goal":[6,10,6],"weather":[5,6,2,0,0,4,1,2,2,1,3,6,2,3,3,0,5,2,2,6]},
+  {"start":[6,5,5],"goal":[11,10,6],"weather":[5,1,0,4,0,6,0,2,0,1,0,3,6,4,3,2,4,0,1,2]},
+  {"start":[7,7,7],"goal":[12,10,5],"weather":[5,4,5,0,0,5,5,6,1,0,1,4,6,0,5,5,6,1,3,1]},
+  {"start":[6,7,7],"goal":[7,9,8],"weather":[4,5,3,3,2,3,5,6,2,5,5,0,3,3,3,4,6,0,0,4]},
+  {"start":[6,5,7],"goal":[5,11,9],"weather":[1,0,1,5,0,4,3,3,0,2,0,2,3,5,3,0,3,4,6,4]},
+  {"start":[7,5,6],"goal":[12,9,6],"weather":[4,4,5,2,5,2,6,3,2,0,3,2,1,2,1,2,0,5,4,2]},
+  {"start":[7,7,5],"goal":[7,10,9],"weather":[6,6,1,1,4,6,5,4,1,2,5,3,4,2,3,1,2,3,2,6]},
+  {"start":[5,5,7],"goal":[7,9,10],"weather":[3,1,1,4,3,0,6,1,5,0,1,0,1,1,5,0,3,5,4,4]},
 ]
