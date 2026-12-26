@@ -7,8 +7,8 @@ export default defineConfig({
       name: 'A Forest of Consequences',
       shortName: 'Grove',
       description: 'Keep a small forest alive for twenty seasons.',
-      bar: '#206448',
-      paper: '#faf9f5',
+      bar: '#22593f',
+      paper: '#f1f2df',
     }),
   ],
 })
